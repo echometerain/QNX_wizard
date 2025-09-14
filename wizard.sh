@@ -87,5 +87,13 @@ if [ $? -ne 0 ]; then
   sed -i "s%keymap = /system/share/keyboard/en_US_101%keymap = /system/share/keyboard/$keyboard_layout%" /system/lib/graphics/rpi4-drm/graphics-rpi4.conf
 fi
 
+# lines=`drm-probe-displays | sed -n '/Mode/,/display/p' | sed '$d' | awk -F'[x ]' '{print "\""$4" x "$5" @ "$6"\" \""$4"p, "$6"fps\""}'`
+
+# $dialog --keep-tite --title "Display Resolution" --menu "Choose your display resolution (display 1):" 0 0 0 $lines 2> /tmp/resolution.txt
+# resolution=$(< /tmp/resolution.txt)
+# rm /tmp/resolution.txt
+# sed -i "s/  begin display 1\n    video-mode = 1920 x 1080 @ 60/  begin display 1\n    video-mode = $resolution" /system/lib/graphics/rpi4-drm/graphics-rpi4.conf
+
+
 $dialog --keep-tite --title "QNX Setup Complete" --msgbox "Thank you for setting up QNX. \
 \n\nPress OK to exit." 10 50;
